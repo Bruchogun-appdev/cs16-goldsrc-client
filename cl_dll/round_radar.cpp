@@ -18,24 +18,12 @@
 #include <string.h>
 
 #ifdef _WIN32
-#define RR_IMPORT extern "C" __declspec(dllimport)
-#define RR_CALL __stdcall
-#else
-#define RR_IMPORT extern "C"
-#define RR_CALL
+#ifndef NOMINMAX
+#define NOMINMAX
 #endif
-RR_IMPORT void RR_CALL glBegin( unsigned int mode );
-RR_IMPORT void RR_CALL glEnd( void );
-RR_IMPORT void RR_CALL glVertex2f( float x, float y );
-RR_IMPORT void RR_CALL glColor4ub( unsigned char r, unsigned char g, unsigned char b, unsigned char a );
-RR_IMPORT void RR_CALL glEnable( unsigned int cap );
-RR_IMPORT void RR_CALL glDisable( unsigned int cap );
-RR_IMPORT void RR_CALL glBlendFunc( unsigned int src, unsigned int dst );
-RR_IMPORT void RR_CALL glPushAttrib( unsigned int mask );
-RR_IMPORT void RR_CALL glPopAttrib( void );
-#ifdef _WIN32
-RR_IMPORT void * RR_CALL wglGetCurrentContext( void );
+#include <windows.h>
 #endif
+#include <GL/gl.h>
 
 namespace
 {
