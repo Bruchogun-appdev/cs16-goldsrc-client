@@ -70,6 +70,7 @@ public:
 	void GetMapPosition( float * returnvec );
 	void DrawOverviewLayer();
 	void LoadMapSprites();
+	struct model_s *GetMapSprite() const { return m_MapSprite; }
 	bool ParseOverviewFile();
 	bool IsActivePlayer(cl_entity_t * ent);
 	void SetModes(int iMainMode, int iInsetMode);

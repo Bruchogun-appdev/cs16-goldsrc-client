@@ -36,6 +36,7 @@ version.
 #include "platform/steam_integration.h"
 #include "ui/vgui2/cs_vgui2.h"
 #include "ui/common/hud_style.h"
+#include "round_radar.h"
 #ifndef M_PI
 #define M_PI		3.14159265358979323846	// matches value in gcc v2 math.h
 #endif
@@ -116,6 +117,7 @@ int CHudRadar::Init()
 	// cl_radar_overview, cl_radar_style and cl_team_roster belong to the
 	// vanilla/modern switch and are registered by CS16_HudStyleInit().
 	CS16_HudStyleInit();
+	RoundRadar_Init();
 
 	gHUD.AddHudElem( this );
 	return 1;
@@ -123,6 +125,8 @@ int CHudRadar::Init()
 
 void CHudRadar::Reset()
 {
+	RoundRadar_Reset();
+
 	// make radar don't draw old players after new map
 	for( int i = 0; i < 34; i++ )
 	{
@@ -192,6 +196,7 @@ int CHudRadar::MsgFunc_Radar(const char *pszName,  int iSize, void *pbuf )
 	if( reader.Bad() || index <= 0 || index > MAX_PLAYERS )
 		return 0;
 	g_PlayerExtraInfo[index].origin = origin;
+	RoundRadar_OnRadarMessage( index );
 	return 1;
 }
 
@@ -274,8 +279,9 @@ int CHudRadar::Draw(float flTime)
 		return 0;
 
 	int radarRightEdge = m_hRadarOpaque.rect.Width();
-	const bool overviewDrawn = overviewEnabled &&
-		DrawOverviewRadar( flTime, iTeamNumber, radarRightEdge );
+	const bool overviewDrawn =
+		( !scoreboardVisible && RoundRadar_Draw( flTime, iTeamNumber, radarRightEdge ) ) ||
+		( overviewEnabled && DrawOverviewRadar( flTime, iTeamNumber, radarRightEdge ) );
 
 	if( !scoreboardVisible && CS16_HudStyleModern( CS16_HUD_TOPBAR ) )
 		DrawTopRoster( radarRightEdge );
